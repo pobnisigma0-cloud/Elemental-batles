@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Batalla de Elementos</title>
+<style>
+body {
+    background: black;
+    color: white;
+    text-align: center;
+    font-family: Arial;
+}
+
+h1 {
+    color: cyan;
+}
+
+button {
+    width: 120px;
+    height: 50px;
+    margin: 10px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+}
+
+#mensaje {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+.vida {
+    margin: 10px;
+    font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Batalla de Elementos</h1>
+
+<div class="vida">Jugador: <span id="vidaJugador">5</span></div>
+<div class="vida">CPU: <span id="vidaCPU">5</span></div>
+
+<div>
+    <button onclick="jugar('Fuego')">🔥 Fuego</button>
+    <button onclick="jugar('Agua')">💧 Agua</button>
+    <button onclick="jugar('Aire')">🌪️ Aire</button>
+    <button onclick="jugar('Tierra')">🌍 Tierra</button>
+</div>
+
+<div id="mensaje"></div>
+
+<script>
+let vidaJugador = 5;
+let vidaCPU = 5;
+
+const elementos = ["Fuego", "Agua", "Aire", "Tierra"];
+
+function gana(a, b) {
+    if (a === "Fuego" && b === "Aire") return true;
+    if (a === "Aire" && b === "Tierra") return true;
+    if (a === "Tierra" && b === "Agua") return true;
+    if (a === "Agua" && b === "Fuego") return true;
+    return false;
+}
+
+function jugar(eleccionJugador) {
+    if (vidaJugador <= 0 || vidaCPU <= 0) return;
+
+    const eleccionCPU = elementos[Math.floor(Math.random() * 4)];
+
+    if (eleccionJugador === eleccionCPU) {
+        mensaje.innerHTML = "Empate! Ambos eligieron " + eleccionJugador;
+    }
+    else if (gana(eleccionJugador, eleccionCPU)) {
+        vidaCPU--;
+        mensaje.innerHTML = "Ganaste! " + eleccionJugador + " vence a " + eleccionCPU;
+    }
+    else if (gana(eleccionCPU, eleccionJugador)) {
+        vidaJugador--;
+        mensaje.innerHTML = "Perdiste! " + eleccionCPU + " vence a " + eleccionJugador;
+    }
+    else {
+        mensaje.innerHTML = "Empate especial!";
+    }
+
+    document.getElementById("vidaJugador").textContent = vidaJugador;
+    document.getElementById("vidaCPU").textContent = vidaCPU;
+
+    if (vidaJugador === 0) {
+        mensaje.innerHTML = "💀 GAME OVER";
+    }
+
+    if (vidaCPU === 0) {
+        mensaje.innerHTML = "🏆 GANASTE LA BATALLA";
+    }
+}
+</script>
+
+</body>
+</html>
